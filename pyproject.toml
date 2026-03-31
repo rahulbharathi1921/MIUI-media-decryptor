@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "miui-media-decryptor"
+version = "0.1.0"
+description = "Batch decrypt MIUI encrypted media files with configurable cleanup behavior."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "filetype>=1.2.0",
+  "pycryptodome>=3.20.0",
+  "typer>=0.12.3",
+]
+
+[project.scripts]
+miui-media-decryptor = "miui_media_decryptor.presentation.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/miui_media_decryptor"]
+
